@@ -1,0 +1,30 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/preprocessing.py
+    deps:
+    - path: data/raw/item_categories.csv
+      hash: md5
+      md5: 05c62f1bed0c0655924fc62fe921fb56
+      size: 3573
+    - path: data/raw/items.csv
+      hash: md5
+      md5: 6eeeb8623ab5af66100357bdc8dff63f
+      size: 1590588
+    - path: data/raw/sales_train.csv
+      hash: md5
+      md5: d29607a13317714ea5ea68d471ac109f
+      size: 30031844
+    - path: data/raw/shops.csv
+      hash: md5
+      md5: 28a1001393fcc8269f88e914ab014b12
+      size: 3038
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 528e82ef333417be84ce9367a5b1192a
+      size: 3976
+    outs:
+    - path: data/processed/sales_clean.csv
+      hash: md5
+      md5: c73f4032707ddc3bf684c0fe4ce93188
+      size: 24258778

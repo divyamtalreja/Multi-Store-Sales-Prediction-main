@@ -1,0 +1,15 @@
+pandas
+numpy
+scikit-learn
+xgboost
+catboost
+lightgbm
+tensorflow
+mlflow
+prefect
+pyyaml
+dvc
+plotly
+requests
+fuzzywuzzy
+python-Levenshtein

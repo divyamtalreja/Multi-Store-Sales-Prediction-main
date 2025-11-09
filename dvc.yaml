@@ -1,0 +1,40 @@
+stages:
+  preprocess:
+    cmd: python src/preprocessing.py
+    deps:
+      - data/raw/sales_train.csv
+      - data/raw/items.csv
+      - data/raw/item_categories.csv
+      - data/raw/shops.csv
+      - src/preprocessing.py
+    outs:
+      - data/processed/sales_clean.csv
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - data/processed/sales_clean.csv
+      - src/train.py
+      - src/feature_engineering.py
+      - src/models.py
+    outs:
+      - data/processed/forecast_xgb.csv
+      - data/processed/forecast_cat.csv
+      - data/processed/forecast_lgbm.csv
+      - data/processed/forecast_lstm.csv
+      - data/processed/model_xgb.pkl
+      - data/processed/model_cat.pkl
+      - data/processed/model_lgbm.pkl
+      - data/processed/model_lstm.pkl
+
+  grafana_dashboard:
+    cmd: python src/grafana_utils.py
+    deps:
+      - data/processed/forecast_xgb.csv
+      - data/processed/forecast_cat.csv
+      - data/processed/forecast_lgbm.csv
+      - data/processed/forecast_lstm.csv
+      - data/processed/sales_clean.csv
+      - src/grafana_utils.py
+    outs:
+      - grafana/dashboard_created.txt
